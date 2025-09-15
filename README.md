@@ -1,5 +1,28 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Features
+
+- **Text to Ontology Generation**: Transform any text into visual knowledge graphs
+- **Web Scraping Integration**: Automatically scrape website content when URLs are detected
+- **Interactive Visualization**: Explore ontologies with D3.js-powered interactive graphs
+- **AI-Powered Analysis**: Uses Groq AI to identify concepts, entities, and relationships
+
+## Environment Setup
+
+Create a `.env.local` file in the root directory and add:
+
+```bash
+# Required: Firecrawl API key for web scraping
+FIRECRAWL_API_KEY=your_firecrawl_api_key_here
+
+# Required: Groq API key for AI generation  
+GROQ_API_KEY=your_groq_api_key_here
+```
+
+Get your API keys:
+- [Firecrawl API Key](https://firecrawl.dev)
+- [Groq API Key](https://console.groq.com)
+
 ## Getting Started
 
 First, run the development server:
@@ -15,6 +38,22 @@ bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+## How to Use
+
+1. **Text Input**: Paste any text into the input area and click generate
+2. **Web Scraping**: Include URLs in your text - they will be automatically detected and scraped
+3. **View Results**: Explore the generated ontology in the interactive visualization
+4. **Source Tracking**: When URLs are scraped, you'll see the sources listed in the sidebar
+
+### Web Scraping Features
+
+The system automatically detects URLs in your input and:
+- Scrapes the main content using Firecrawl
+- Converts HTML to markdown for better AI processing  
+- Combines multiple URLs into a single analysis
+- Shows source URLs with clickable links
+- Handles PDF parsing when available
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
